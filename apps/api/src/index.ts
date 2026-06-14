@@ -5,6 +5,8 @@ import { runPromotionGate } from "@secretlayer/promotion";
 import { fetchHeaders, runSafetySuite } from "@secretlayer/safety-engine";
 import {
   FREE_PLAN_LIMITS,
+  type AnalyticsEvent,
+  type AnalyticsSummary,
   type WaitlistLead,
   type Wwh2Feedback,
   type Wwh2Stats,
@@ -54,6 +56,8 @@ const users = new Map<string, { id: string; email: string; password: string }>()
 const sessions = new Map<string, string>();
 const projects = new Map<string, { id: string; userId: string; name: string }>();
 const waitlistLeads = new Map<string, WaitlistLead>();
+const analyticsEvents: AnalyticsEvent[] = [];
+const MAX_ANALYTICS_EVENTS = 10_000;
 let wwh2Store: Wwh2FeedbackStore;
 
 function auth(req: express.Request, res: express.Response, next: express.NextFunction) {
@@ -102,6 +106,31 @@ async function computeWwh2Stats(): Promise<Wwh2Stats> {
     playbookCounts[entry.playbookId] = (playbookCounts[entry.playbookId] ?? 0) + 1;
   }
   return { totalSessions, averageRating, helpfulPercent, playbookCounts };
+}
+
+function computeAnalyticsSummary(): AnalyticsSummary {
+  const byType: Record<string, number> = {};
+  const bySource: Record<string, number> = {};
+  const byCampaign: Record<string, number> = {};
+  const referrerCounts = new Map<string, number>();
+
+  for (const event of analyticsEvents) {
+    byType[event.type] = (byType[event.type] ?? 0) + 1;
+    const source = event.utm.utm_source ?? "direct";
+    bySource[source] = (bySource[source] ?? 0) + 1;
+    if (event.utm.utm_campaign) {
+      byCampaign[event.utm.utm_campaign] = (byCampaign[event.utm.utm_campaign] ?? 0) + 1;
+    }
+    const ref = event.referrer || "direct";
+    referrerCounts.set(ref, (referrerCounts.get(ref) ?? 0) + 1);
+  }
+
+  const topReferrers = [...referrerCounts.entries()]
+    .map(([referrer, count]) => ({ referrer, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 10);
+
+  return { totalEvents: analyticsEvents.length, byType, bySource, byCampaign, topReferrers };
 }
 
 const DEFAULT_HIGHLIGHTS = [
@@ -219,6 +248,51 @@ api.post("/leads/waitlist", publicLimiter, (req, res) => {
 
 api.get("/leads/waitlist/count", publicLimiter, (_req, res) => {
   res.json({ count: waitlistLeads.size });
+});
+
+api.post("/analytics/event", publicLimiter, (req, res) => {
+  const { type, path, utm, referrer, metadata } = req.body ?? {};
+  const validTypes = new Set([
+    "page_view",
+    "signup",
+    "vault_created",
+    "waitlist_join",
+    "checklist_download",
+    "cta_click",
+    "plan_select",
+  ]);
+
+  if (!type || !validTypes.has(type)) {
+    return res.status(400).json({ error: "Valid event type required." });
+  }
+
+  const event: AnalyticsEvent = {
+    id: crypto.randomUUID(),
+    type,
+    path: typeof path === "string" ? path : "/",
+    utm: typeof utm === "object" && utm ? utm : {},
+    referrer: typeof referrer === "string" ? referrer.slice(0, 500) : "direct",
+    metadata:
+      typeof metadata === "object" && metadata
+        ? Object.fromEntries(
+            Object.entries(metadata)
+              .filter(([, v]) => typeof v === "string")
+              .map(([k, v]) => [k, (v as string).slice(0, 200)]),
+          )
+        : undefined,
+    createdAt: new Date().toISOString(),
+  };
+
+  analyticsEvents.push(event);
+  if (analyticsEvents.length > MAX_ANALYTICS_EVENTS) {
+    analyticsEvents.splice(0, analyticsEvents.length - MAX_ANALYTICS_EVENTS);
+  }
+
+  res.status(201).json({ ok: true, eventId: event.id });
+});
+
+api.get("/analytics/summary", publicLimiter, (_req, res) => {
+  res.json({ summary: computeAnalyticsSummary(), waitlistCount: waitlistLeads.size });
 });
 
 api.post("/auth/signup", authLimiter, (req, res) => {
