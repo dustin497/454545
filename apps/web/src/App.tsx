@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { initAnalytics } from "./lib/analytics";
 import { LandingPage } from "./pages/LandingPage";
 import { WWH2Panel } from "./wwh2/WWH2Panel";
 
 export function App() {
   const [wwh2MenuTrigger, setWwh2MenuTrigger] = useState(0);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   return (
     <>

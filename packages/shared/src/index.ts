@@ -101,3 +101,39 @@ export interface Wwh2Stats {
   helpfulPercent: number;
   playbookCounts: Record<string, number>;
 }
+
+export interface UtmParams {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  ref?: string;
+}
+
+export type AnalyticsEventType =
+  | "page_view"
+  | "signup"
+  | "vault_created"
+  | "waitlist_join"
+  | "checklist_download"
+  | "cta_click"
+  | "plan_select";
+
+export interface AnalyticsEvent {
+  id: string;
+  type: AnalyticsEventType;
+  path: string;
+  utm: UtmParams;
+  referrer: string;
+  metadata?: Record<string, string>;
+  createdAt: string;
+}
+
+export interface AnalyticsSummary {
+  totalEvents: number;
+  byType: Record<string, number>;
+  bySource: Record<string, number>;
+  byCampaign: Record<string, number>;
+  topReferrers: { referrer: string; count: number }[];
+}

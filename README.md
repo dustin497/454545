@@ -1,8 +1,17 @@
 # SecretLayer
 
-**[secretlayer.net](https://secretlayer.net)** — vault-first secrets for builders. Organize projects into encrypted vaults, run industry-calibrated safety nets, and promote only after checks pass.
+**[secretlayer.net](https://secretlayer.net)** — zero-knowledge encrypted API key vault for solo builders, founders, and agencies. Organize credentials, avoid secret sprawl, sync encrypted across devices.
 
 > The GitHub repo was previously misspelled as `SecretLair-`. This monorepo is the canonical SecretLayer codebase.
+
+## Why SecretLayer?
+
+- **Zero-knowledge** — AES-GCM encryption in the browser; PBKDF2-derived keys never leave your device
+- **Builder-focused** — API keys, client creds, provider links, billing pages, renewal dates
+- **Local-first** — Offline vault; encrypted cloud sync on Personal ($4.99/mo)
+- **Free tier** — 10 secrets, 3 projects, no credit card
+
+Lightweight alternative to enterprise tools like HashiCorp Vault or Bitwarden Secrets Manager for indie hackers and operators.
 
 ## Stack
 
@@ -40,6 +49,24 @@ Production today runs on **Netlify** (web) and **Railway** (`api.secretlayer.net
 - Path to CLI, GitHub Actions, and automated marketing
 
 See [docs/PRODUCT_VISION.md](docs/PRODUCT_VISION.md) and [docs/SAFETY_NETS.md](docs/SAFETY_NETS.md).
+
+## Marketing & growth
+
+Built-in funnel infrastructure for organic launch:
+
+| Asset | Path |
+|-------|------|
+| UTM link generator | `scripts/marketing/utm-links.sh` |
+| Daily posting checklist | `scripts/marketing/daily-posting-checklist.md` |
+| Post templates (Reddit, HN, X, etc.) | `scripts/marketing/post-templates.md` |
+| Content calendar | `docs/marketing/content-calendar.md` |
+| Email nurture sequence | `docs/marketing/email-nurture-sequence.md` |
+| SEO blog drafts | `content/blog/` |
+| Lead magnet checklist | `content/lead-magnets/api-key-security-checklist.md` |
+
+**Analytics:** UTM capture + `POST /api/analytics/event` + optional [Plausible](https://plausible.io) via `VITE_PLAUSIBLE_DOMAIN`. Summary at `GET /api/analytics/summary`.
+
+**Email capture:** Newsletter wired to `POST /api/leads/waitlist` with UTM attribution.
 
 ## WWH2 guided help
 
