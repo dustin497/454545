@@ -2,6 +2,24 @@
 
 Guidance for Cursor Cloud agents working on **SecretLayer** ([secretlayer.net](https://secretlayer.net)).
 
+## Production scope — read first
+
+This repo is **SecretLayer production only**. Allowed code:
+
+| Package | Path |
+|---------|------|
+| Web | `apps/web` |
+| API | `apps/api` |
+| Shared types | `packages/shared` |
+| Safety engine | `packages/safety-engine` |
+| Promotion gate | `packages/promotion` |
+
+**Do not add** client sites, unrelated products, deploy zips, or experimental tools here.
+
+For prototypes, clones, client sites, and spikes → **[SecretLayer-Lab](https://github.com/dustin497/SecretLayer-Lab)**.
+
+See [docs/REPO_POLICY.md](docs/REPO_POLICY.md).
+
 ## Cursor Cloud specific instructions
 
 ### Services
@@ -24,6 +42,7 @@ pnpm install
 pnpm build
 pnpm test
 pnpm typecheck
+pnpm verify:scope
 ```
 
 ### Safety & promotion
@@ -38,6 +57,5 @@ Promotion is blocked unless safety score ≥ 80 with zero critical findings.
 ### Non-obvious notes
 
 - Web proxies `/api/*` → `localhost:8787` via Vite config.
-- API uses in-memory stores in dev; production uses Railway + persistent DB (not yet in repo).
-- Live production frontend bundle is separate from this repo until migrated.
-- Repo was misspelled `SecretLair-` on GitHub; product name is **SecretLayer**.
+- API uses in-memory stores in dev; production uses Railway + persistent DB.
+- Product name is **SecretLayer** (GitHub repo may be `454545` or `SecretLayer`).

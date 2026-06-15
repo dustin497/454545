@@ -27,9 +27,18 @@ pnpm dev          # web :5173 + api :8787
 ```bash
 pnpm build        # build all packages
 pnpm test         # run tests
+pnpm verify:scope # fail if non-SecretLayer paths exist
 pnpm safety:run   # scan secretlayer.net (+ optional source dir)
 pnpm promote:check # safety → promotion plan
 ```
+
+## Repo policy
+
+**Production only** — web, API, safety engine, promotion gate. No client sites or experiments.
+
+- Policy: [docs/REPO_POLICY.md](docs/REPO_POLICY.md)
+- Branch protection: [docs/BRANCH_PROTECTION.md](docs/BRANCH_PROTECTION.md)
+- Experiments: [SecretLayer-Lab](https://github.com/dustin497/SecretLayer-Lab) — scaffold with `bash scripts/publish-secretlayer-lab.sh`
 
 ## Live product
 

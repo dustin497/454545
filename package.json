@@ -14,6 +14,7 @@
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
+    "verify:scope": "bash scripts/verify-repo-scope.sh",
     "safety:run": "pnpm --filter @secretlayer/safety-engine cli",
     "promote:check": "pnpm --filter @secretlayer/promotion cli"
   },
