@@ -14,6 +14,7 @@ const API_PREFIXES = [
   "/billing",
   "/vault-items",
   "/webhooks",
+  "/chameleon",
 ];
 
 function resolveWebDist(): string | null {

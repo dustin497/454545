@@ -9,6 +9,7 @@ import {
   type Wwh2Feedback,
   type Wwh2Stats,
 } from "@secretlayer/shared";
+import { handleChameleonAsset, handleChameleonFrame } from "./chameleon-proxy.js";
 import { createWwh2Store, type Wwh2FeedbackStore } from "./wwh2-store.js";
 import { mountWebApp } from "./static.js";
 
@@ -285,6 +286,21 @@ api.get("/billing/plan", auth, (req, res) => {
 
 api.get("/vault-items", auth, (_req, res) => {
   res.json({ vaultItems: [] });
+});
+
+const chameleonLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+api.get("/chameleon/frame", chameleonLimiter, (req, res) => {
+  void handleChameleonFrame(req, res);
+});
+
+api.get("/chameleon/asset", chameleonLimiter, (req, res) => {
+  void handleChameleonAsset(req, res);
 });
 
 app.use("/api", api);
