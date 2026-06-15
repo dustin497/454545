@@ -1,0 +1,10 @@
+# SecretLayer production repo — all changes require review on main.
+# Update @dustin497 to your GitHub username if different.
+
+* @dustin497
+
+/apps/ @dustin497
+/packages/ @dustin497
+/.github/ @dustin497
+/railway.toml @dustin497
+/netlify.toml @dustin497
