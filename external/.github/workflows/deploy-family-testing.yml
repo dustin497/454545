@@ -4,8 +4,8 @@ on:
   push:
     branches: [main, cursor/family-testing-services-2b38]
     paths:
-      - "family-testing-services/**"
-      - ".github/workflows/deploy-family-testing.yml"
+      - "external/family-testing-services/**"
+      - "external/.github/workflows/deploy-family-testing.yml"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: family-testing-services
+          path: external/family-testing-services
 
       - name: Deploy to GitHub Pages
         id: deployment

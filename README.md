@@ -4,6 +4,8 @@
 
 > The GitHub repo was previously misspelled as `SecretLair-`. This monorepo is the canonical SecretLayer codebase.
 
+**System scope:** [docs/SYSTEM_SCOPE.md](docs/SYSTEM_SCOPE.md) — what belongs to secretlayer.net vs unrelated projects in [`external/`](external/).
+
 ## Stack
 
 | Package | Purpose |
@@ -54,9 +56,11 @@ Free on-page guided tours for secretlayer.net — spotlight highlights, 7 playbo
 | Surface | Host | Config |
 |---------|------|--------|
 | Web + API (recommended) | [secretlayer.net](https://secretlayer.net) on **Railway** | `railway.toml` — one service serves WWH2 + API |
-| Web only (optional) | Netlify / Cloudflare Pages | `netlify.toml` |
+| Web only (optional) | Netlify / Cloudflare Pages | `netlify.toml` → `apps/web/dist` |
 
 Push to `main` runs CI. **Railway** rebuilds web + API when connected to this repo. See [docs/DEPLOY_LIVE.md](docs/DEPLOY_LIVE.md) to point DNS from Netlify to Railway (no Netlify payment needed).
+
+**Unrelated projects** (Family Testing Services, etc.) live in [`external/`](external/) and are not deployed by SecretLayer configs.
 
 **Railway production env (API):**
 

@@ -1,12 +1,20 @@
 [build]
-  command = "echo 'Family Testing Services — static site, no build step required'"
-  publish = "family-testing-services"
-
-# If Netlify base directory is set to family-testing-services/, use publish = "." in that folder's netlify.toml instead.
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm run build:netlify"
+  publish = "apps/web/dist"
 
 [build.environment]
   NODE_VERSION = "22"
   NPM_CONFIG_FUND = "false"
   NPM_CONFIG_AUDIT = "false"
 
-# Static multi-page site — no SPA fallback (preserves .html pages and /admin/)
+# SPA fallback for SecretLayer (secretlayer.net)
+[[redirects]]
+  from = "/api/*"
+  to = "https://api.secretlayer.net/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

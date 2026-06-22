@@ -41,3 +41,4 @@ Promotion is blocked unless safety score ≥ 80 with zero critical findings.
 - API uses in-memory stores in dev; production uses Railway + persistent DB (not yet in repo).
 - Live production frontend bundle is separate from this repo until migrated.
 - Repo was misspelled `SecretLair-` on GitHub; product name is **SecretLayer**.
+- Unrelated client sites (Family Testing Services, etc.) are in `external/` — see [docs/SYSTEM_SCOPE.md](docs/SYSTEM_SCOPE.md).
